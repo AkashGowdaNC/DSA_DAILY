@@ -16,3 +16,26 @@ def two_sum_dict(nums,target):
         if second in seen:
             return [seen[second],i]
         seen[nums[i]]=i
+
+
+""" Palindrome Problem  o(n) time complexity o(n) space complexity """
+def is_palindrome(s):
+    a=s.lower()
+    b=a[::-1]
+    if a==b:
+        return True
+    else:
+        return False
+
+""" Palindrome Problem using two pointer approach o(n) time complexity o(1) space complecity"""
+def is_palindrome_two_pointer(s):
+    left=0
+    right=len(s)-1
+    while left<right:
+        if s[left].lower()==s[right].lower():
+            left+=1
+            right+=1
+        else:
+            return False
+    return True
+
