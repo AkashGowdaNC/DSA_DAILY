@@ -1,4 +1,4 @@
-""" two sum problem """
+"""  Day1 two sum problem """
 def tuo_sums(nums,target):
     for i in range(len(nums)):
         first=nums[i]
@@ -18,7 +18,7 @@ def two_sum_dict(nums,target):
         seen[nums[i]]=i
 
 
-""" Palindrome Problem  o(n) time complexity o(n) space complexity """
+""" Day2 Palindrome Problem  o(n) time complexity o(n) space complexity """
 def is_palindrome(s):
     a=s.lower()
     b=a[::-1]
@@ -39,3 +39,18 @@ def is_palindrome_two_pointer(s):
             return False
     return True
 
+"""Day3 string anagram problem with using dictinory o(n) time complexity o(n) space complexity """
+def frequency_counting(string):
+    count={}
+    for char in string:
+        if char in count:
+            count[char]+=1
+        else:
+            count[char]=1
+    return count
+def is_anagram(s1,s2):
+    if len(s1)!=len(s2):
+        return False
+    count_s1=frequency_counting(s1)
+    count_s2=frequency_counting(s2)
+    return count_s1==count_s2
