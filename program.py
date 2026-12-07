@@ -54,3 +54,16 @@ def is_anagram(s1,s2):
     count_s1=frequency_counting(s1)
     count_s2=frequency_counting(s2)
     return count_s1==count_s2
+"""DAY4 when to buy a stock when to sell a stockusing greedy approach o(n) time complexity o(1) space complexity"""
+def max_profit(a):
+    min_price=a[0]
+    max+profit=0
+    if len(a)==0:
+        return 0
+    for i in range(1,len(a)):
+        if a[i]<min_price:
+            min_price=a[i]
+        profit=a[i]-max_profit
+        if profit>max_profit:
+            max_profit=profit
+    return max_profit
