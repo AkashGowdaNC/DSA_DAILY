@@ -67,3 +67,47 @@ def max_profit(a):
         if profit>max_profit:
             max_profit=profit
     return max_profit
+
+
+   """Day5 # Assign Cookies
+
+You are given two arrays:
+
+- `g` = Children's minimum cookie requirements.
+- `s` = Available cookie sizes.
+
+Each child can receive only one cookie. A child is satisfied if the cookie size is greater than or equal to their requirement.
+
+**Return the maximum number of children who can be satisfied.**
+
+**Example:**
+
+```python
+g = [1, 2, 3]
+s = [1, 1, 2]
+
+Output: 2
+```
+
+**Function:**
+
+```python
+def find_content_children(g, s):
+    pass
+```"""
+
+def find_content_children(g, s):
+    g.sort()
+    s.sort()
+    count=0
+    i=0
+    j=0
+    while i<len(g) and j<len(s):
+        if s[j]==s[i]:
+            count+=1
+            i+=1
+            j=+1
+        else:
+            j+=1
+    return count
+
