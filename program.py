@@ -1,3 +1,23 @@
+""" OUR DSA Strategy for 30 days challenge 
+1. Understand the question
+   Explain the problem in your own words.
+2. Identify input and output
+   Write down what we receive and what we must return.
+3. Think of a simple example
+   Solve it manually without writing code.
+4. Derive the logic
+   Decide what needs to be remembered, checked or updated.
+5. Choose the DSA approach
+   Arrays, Hash Maps, Two Pointers, Greedy, etc.
+6. Write pseudocode
+   Explain the steps in plain English.
+7. Convert into Python
+   Write the code independently.
+8. Test and optimize
+   Debug, analyze complexity and improve.
+   """
+
+
 """  Day1 two sum problem """
 def tuo_sums(nums,target):
     for i in range(len(nums)):
@@ -69,7 +89,7 @@ def max_profit(a):
     return max_profit
 
 
-   """Day5 # Assign Cookies
+"""Day5 # Assign Cookies
 
 You are given two arrays:
 
@@ -103,7 +123,7 @@ def find_content_children(g, s):
     i=0
     j=0
     while i<len(g) and j<len(s):
-        if s[j]==s[i]:
+        if s[j]>=g[i]:
             count+=1
             i+=1
             j=+1
@@ -111,3 +131,28 @@ def find_content_children(g, s):
             j+=1
     return count
 
+
+"""Day6 A lemonade costs ₹5. Customers pay using ₹5, ₹10, or ₹20 notes. You start with no change and must return the correct change to each customer in order.
+
+Write a function `lemonade_change(bills)` that returns `True` if every customer can receive correct change, otherwise `False`."""
+def lemonde_change(p):
+    five=0
+    ten=0
+    for i in range(len(p)):
+        if p[i]==5:
+            five+=1
+        elif p[i]==10:
+            if five>0:
+                five-=1
+                ten+=1
+            else:
+                return False
+        else:
+            if ten>0 and five>0:
+                ten-=1
+                five-=1
+            elif five>=3:
+                five-=3
+            else:
+                return False
+    return True 
