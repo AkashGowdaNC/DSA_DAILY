@@ -156,3 +156,34 @@ def lemonde_change(p):
             else:
                 return False
     return True 
+
+
+    """Given a string `s` containing `()`, `{}`, and `[]`, return `True` if all brackets are correctly matched and closed in the proper order; otherwise, return `False`."""
+    
+def is_valid(s):
+    stack = []
+
+    pairs = {
+        ')': '(',
+        '}': '{',
+        ']': '['
+    }
+
+    for char in s:
+
+        # Opening bracket
+        if char not in pairs:
+            stack.append(char)
+
+        # Closing bracket
+        else:
+            if not stack:
+                return False
+
+            if stack[-1] == pairs[char]:
+                stack.pop()
+            else:
+                return False
+
+    # All brackets must be matched
+    return len(stack) == 0
